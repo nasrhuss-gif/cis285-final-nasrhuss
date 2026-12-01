@@ -8,7 +8,7 @@
 
 The starter's Codespace setup loads the demo automatically. To seed it again in a configured environment, run `npm run seed:demo`.
 
-[Feature plan and test results](docs/final/feature-plan.md) · Pull request link pending publication.
+[Feature plan and test results](docs/final/feature-plan.md) · [Pull request #1](https://github.com/nasrhuss-gif/cis285-final-nasrhuss/pull/1)
 
 Built on [Spliit](https://github.com/spliit-app/spliit) by Sebastien Castiel and contributors, distributed under the [MIT license](LICENSE).
 
