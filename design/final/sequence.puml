@@ -1,0 +1,29 @@
+@startuml
+actor "Group member" as Member
+participant "Stats / MonthlyBudget" as UI
+participant "groups.stats.setMonthlyBudget" as Write
+participant "groups.stats.overview" as Read
+participant "Prisma Client" as Prisma
+database "PostgreSQL" as DB
+Member -> UI : Enter amount and save
+UI -> Write : groupId, amount in minor units
+Write -> Write : Validate with Zod
+alt valid amount and existing group
+  Write -> Prisma : Update Group.monthlyBudget
+  Prisma -> DB : UPDATE Group
+  DB --> Prisma : updated group
+  Prisma --> Write : saved amount
+  Write --> UI : success
+  UI -> Read : Refresh Stats overview
+  Read -> Prisma : Read group and expenses
+  Prisma -> DB : SELECT
+  DB --> Prisma : group and expenses
+  Prisma --> Read : data
+  Read -> Read : Compute current calendar month spending
+  Read --> UI : budget and spending
+  UI --> Member : Display comparison
+else validation or persistence failure
+  Write --> UI : error
+  UI --> Member : Display error
+end
+@enduml

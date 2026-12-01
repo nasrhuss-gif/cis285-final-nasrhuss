@@ -3,6 +3,7 @@ import {
   getGroup,
   getGroupExpenses,
 } from '@/lib/api'
+import { getMonthlyBudgetSummary } from '@/lib/monthly-budget'
 import { getMonthlyCategorySpending } from '@/lib/monthly-spending'
 import {
   filterExpensesByDateRange,
@@ -49,6 +50,10 @@ export const getStatsOverviewProcedure = baseProcedure
     const participants = group?.participants ?? []
 
     return {
+      monthlyBudget: getMonthlyBudgetSummary(
+        group?.monthlyBudget ?? null,
+        allExpenses,
+      ),
       totalGroupSpendings: getTotalGroupSpending(expenses),
       totalParticipantSpendings:
         participantId !== undefined
