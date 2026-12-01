@@ -1,0 +1,106 @@
+@startuml
+hide methods
+skinparam classAttributeIconSize 0
+class Group {
+  id : String
+  name : String
+  information : String?
+  currency : String
+  currencyCode : String?
+  createdAt : DateTime
+  deleteAt : DateTime?
+}
+class Participant {
+  id : String
+  name : String
+  groupId : String
+}
+class Category {
+  id : Int
+  grouping : String
+  name : String
+}
+class Expense {
+  id : String
+  expenseDate : DateTime
+  title : String
+  categoryId : Int
+  amount : Int
+  originalAmount : Int?
+  originalCurrency : String?
+  conversionRate : Decimal?
+  paidById : String
+  groupId : String
+  isReimbursement : Boolean
+  splitMode : SplitMode
+  createdAt : DateTime
+  notes : String?
+  recurrenceRule : RecurrenceRule?
+  recurringExpenseLinkId : String?
+}
+class ExpenseDocument {
+  id : String
+  url : String
+  width : Int
+  height : Int
+  expenseId : String?
+}
+enum SplitMode {
+  EVENLY
+  BY_SHARES
+  BY_PERCENTAGE
+  BY_AMOUNT
+}
+class RecurringExpenseLink {
+  id : String
+  groupId : String
+  currentFrameExpenseId : String
+  nextExpenseCreatedAt : DateTime?
+  nextExpenseDate : DateTime
+  anchorDay : Int?
+}
+enum RecurrenceRule {
+  NONE
+  DAILY
+  WEEKLY
+  MONTHLY
+  YEARLY
+}
+class ExpensePaidFor {
+  expenseId : String
+  participantId : String
+  shares : Int
+}
+class Activity {
+  id : String
+  groupId : String
+  time : DateTime
+  activityType : ActivityType
+  participantId : String?
+  expenseId : String?
+  data : String?
+}
+enum ActivityType {
+  UPDATE_GROUP
+  CREATE_EXPENSE
+  UPDATE_EXPENSE
+  DELETE_EXPENSE
+  SCHEDULE_GROUP_DELETION
+  RESTORE_GROUP
+}
+Group "1" -- "0..*" Participant
+Group "1" -- "0..*" Expense
+Group "1" -- "0..*" Activity
+Category "0..1" -- "0..*" Expense
+Participant "1" -- "0..*" Expense : pays
+Participant "1" -- "0..*" ExpensePaidFor
+Expense "1" -- "0..*" ExpensePaidFor
+Expense "0..1" -- "0..*" ExpenseDocument
+Expense "1" -- "0..1" RecurringExpenseLink : current frame
+Expense ..> SplitMode
+Expense ..> RecurrenceRule
+Activity ..> ActivityType
+note bottom of ExpensePaidFor : Primary key (expenseId, participantId)
+note bottom of Activity : participantId and expenseId are scalar references.
+note bottom of RecurringExpenseLink : groupId is a scalar reference.\ncurrentFrameExpenseId is unique.
+@enduml

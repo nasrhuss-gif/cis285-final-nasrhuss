@@ -1,0 +1,20 @@
+@startuml
+skinparam componentStyle rectangle
+actor "Browser" as Browser
+component "Next.js App Router\nsrc/app/" as App
+component "React and shared UI\nsrc/app/ and src/components/" as UI
+component "tRPC client\nsrc/trpc/client.tsx" as Client
+component "Next.js tRPC endpoint\nsrc/app/api/trpc/[trpc]/route.ts" as Route
+component "tRPC routers\nsrc/trpc/routers/" as RPC
+component "Zod schemas and shared domain logic\nsrc/lib/schemas.ts, api.ts, totals.ts" as Lib
+component "Prisma Client and pg adapter\nsrc/lib/prisma.ts" as Prisma
+database "PostgreSQL" as PG
+Browser --> App : page requests
+App --> UI : renders
+UI --> Client : query / mutation
+Client --> Route : HTTP
+Route --> RPC : dispatch
+RPC --> Lib : validate / execute
+Lib --> Prisma : database reads and writes
+Prisma --> PG : SQL
+@enduml
