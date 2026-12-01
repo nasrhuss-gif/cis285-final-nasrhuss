@@ -359,6 +359,20 @@
   },
   "Stats": {
     "title": "Stats",
+    "MonthlyBudget": {
+      "title": "Monthly budget",
+      "description": "This month's group spending (UTC).",
+      "comparison": "{spent} of {budget}",
+      "noBudget": "{spent} spent. Set a monthly budget to compare.",
+      "overBudget": "Over budget",
+      "withinBudget": "Within budget",
+      "amount": "Budget amount ({currency})",
+      "save": "Save budget",
+      "saving": "Saving…",
+      "saved": "Budget saved.",
+      "invalid": "Enter a positive amount with the precision of the group currency.",
+      "saveError": "Could not save the budget. Try again."
+    },
     "range": {
       "label": "Period",
       "all": "All time",

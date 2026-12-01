@@ -1,4 +1,5 @@
 @startuml
+!pragma layout smetana
 hide methods
 skinparam classAttributeIconSize 0
 class Group {

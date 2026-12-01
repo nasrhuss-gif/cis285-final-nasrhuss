@@ -1,3 +1,17 @@
+# CIS 285 Final Project
+
+**Nasr Hussein · Monthly budget (F3)**
+
+1. Create a GitHub Codespace on `main` and wait for setup to finish.
+2. Open port **3000**, then go to `/groups/final-demo` and select **Stats**.
+3. The seeded group shows **$145.00 of $120.00** and **Over budget**. Save a budget of **200** to switch to **Within budget**, then reload to verify it persisted. Enter **0** to see the validation error.
+
+The starter's Codespace setup loads the demo automatically. To seed it again in a configured environment, run `npm run seed:demo`.
+
+[Feature plan and test results](docs/final/feature-plan.md) · Pull request link pending publication.
+
+Built on [Spliit](https://github.com/spliit-app/spliit) by Sebastien Castiel and contributors, distributed under the [MIT license](LICENSE).
+
 # CIS 285 Final Project Starter (Spliit)
 
 This repository is the **starter template** for the CIS 285 Software Engineering Tools final project at the University of Michigan–Dearborn. It contains [Spliit](https://github.com/spliit-app/spliit) (MIT License, by Sebastien Castiel and contributors), copied from upstream commit [`f293974`](https://github.com/spliit-app/spliit/commit/f293974bb3f0da063c1ced76a4abeb48eddee1e3) (Nov 12, 2026), plus a dev container set up for GitHub Codespaces.

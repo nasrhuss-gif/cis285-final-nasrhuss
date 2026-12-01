@@ -17,6 +17,7 @@ The [data model diagram](../../design/final/data-model.puml) shows eight models 
 | `src/trpc/routers/groups/stats/overview.procedure.ts` | Loads group and expense data once for Stats. Include the fixed current-month comparison. |
 | `src/app/groups/[groupId]/stats/page.client.tsx` | Renders Stats. Place the budget card above the date selector. |
 | `messages/en-US.json` | Supplies English UI text. Add the budget labels, statuses, and errors. |
+| `src/lib/totals.ts` and `src/lib/totals.test.ts` | Reuse the group spending total with the minimum required fields and keep the pre-existing test fixtures typed against the full expense record. |
 | `package.json` | Defines npm tasks. Add the Codespace-discoverable demo seed. |
 | `README.md` | Add project context, demo instructions, and links. |
 
@@ -54,3 +55,15 @@ Budget amount ($)
 The [sequence diagram](../../design/final/sequence.puml) shows input validation, persistence, and the refreshed Stats query.
 
 **Design review.** Codex reviewed the plan against the existing Stats queries and Prisma types. The review moved the budget card above the date selector, kept the comparison independent of that filter, and specified that the overspending status includes text for accessibility.
+
+## Test results
+
+| Requirement | Test | Result |
+| --- | --- | --- |
+| FR-01 | Saved $200 from the seeded Stats page, reloaded, verified $200 persisted, then replaced it with $120. | Pass |
+| FR-02 | Unit-tested invalid values and currency precision. Submitted zero in the UI and directly to the tRPC endpoint, which returned HTTP 400. The stored amount remained $120. | Pass |
+| FR-03 | Unit-tested UTC month boundaries and reimbursement exclusion. Queried Stats with a cutoff before the demo expenses and verified the range total became zero while the budget total stayed $145. | Pass |
+| FR-04 | Verified the red-styled “Over budget” status with a $120 budget and “Within budget” with a $200 budget. Unit-tested exact equality. | Pass |
+| NFR-01 | Unit-tested a null budget. The seeded group and Stats pages also loaded against PostgreSQL. | Pass |
+
+Local checks on Node 24 passed. Jest ran 528 tests across 44 suites in two time zones, and `npm run check-types` passed. All three diagrams rendered with the PlantUML CLI. Prisma created and applied the new migration, and the demo seed ran twice successfully. A fresh GitHub Codespace on `main` still needs verification.

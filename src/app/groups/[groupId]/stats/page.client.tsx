@@ -26,6 +26,7 @@ import { getCurrencyFromGroup } from '@/lib/utils'
 import { trpc } from '@/trpc/client'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
+import { MonthlyBudget } from './monthly-budget'
 
 export function TotalsPageClient() {
   const t = useTranslations('Stats')
@@ -49,6 +50,13 @@ export function TotalsPageClient() {
 
   return (
     <>
+      {currency && data && (
+        <MonthlyBudget
+          groupId={groupId}
+          currency={currency}
+          summary={data.monthlyBudget}
+        />
+      )}
       <StatsRangeSelector
         period={period}
         customRange={customRange}
